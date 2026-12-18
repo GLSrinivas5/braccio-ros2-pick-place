@@ -1,17 +1,29 @@
 # Braccio pick and place in ROS 2
 
-<img align="right" width="210" src="docs/braccio.png" alt="Orange Arduino Braccio arm with open fingers">
+**Automated cuboid transfer with ROS 2 Jazzy, Gazebo Harmonic and MoveIt 2**
 
-**Can an arm carry a block across its workspace twice without restarting the world?**
-
-This classroom project moves a 25 × 25 × 80 mm cuboid from A to B. The next cycle parks the arm, resets the block at A and repeats. Watch the block in Gazebo and compare it with the collision object in RViz.
+A classroom experiment with the Arduino Braccio arm. The simulation transfers a 25 × 25 × 80 mm cuboid from A to B, returns home and can reset the cuboid for another cycle.
 
 **Ubuntu 24.04 · ROS 2 Jazzy · Gazebo Harmonic · MoveIt 2 · Python**
 
-Model rendering by Jonathan Balzer. [Credits](CREDITS.md)
-<br clear="all">
+## Demonstration
+
+![Recorded Braccio simulation in Gazebo alongside RViz and MoveIt 2](docs/demo/braccio-pick-place.gif)
+
+Actual simulation recording. Gazebo shows the robot and cuboid on the left. RViz shows the MoveIt planning scene on the right. The embedded preview is played at 2× speed.
+
+[Download the full-speed demonstration (MP4)](https://github.com/GLSrinivas5/braccio-ros2-pick-place/raw/main/docs/demo/braccio-pick-place.mp4) · [Run the experiment](docs/RUN.md)
+
+## Motion sequence
+
+<img align="right" width="155" src="docs/braccio.png" alt="Arduino Braccio model by Jonathan Balzer">
+
+The arm proceeds through five named joint configurations using the MoveIt trajectory controller. The gripper has its own trajectory controller.
 
 ![Park, approach A, close and attach, lift and carry, release at B, retreat](docs/cycle.png)
+
+Model rendering by Jonathan Balzer. [Credits](CREDITS.md)
+<br clear="all">
 
 ## What makes the block follow the gripper?
 
