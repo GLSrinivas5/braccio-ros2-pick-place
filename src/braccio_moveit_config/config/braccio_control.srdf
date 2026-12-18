@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="braccio_control">
+  <group name="braccio_arm">
+    <chain base_link="base_link" tip_link="gripper_base" />
+  </group>
+  <group name="braccio_gripper">
+    <joint name="gripper_movable_joint" />
+  </group>
+  <end_effector name="braccio_hand" parent_link="gripper_base" group="braccio_gripper" parent_group="braccio_arm" />
+  <disable_collisions link1="base_link" link2="gripper_base" reason="Never" />
+  <disable_collisions link1="base_link" link2="link1" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="link2" reason="Never" />
+  <disable_collisions link1="base_link" link2="link3" reason="Never" />
+  <disable_collisions link1="base_link" link2="link4" reason="Never" />
+  <disable_collisions link1="base_link" link2="link5" reason="Never" />
+  <disable_collisions link1="gripper_base" link2="gripper_fix" reason="Adjacent" />
+  <disable_collisions link1="gripper_base" link2="gripper_movable" reason="Adjacent" />
+  <disable_collisions link1="gripper_base" link2="link1" reason="Never" />
+  <disable_collisions link1="gripper_base" link2="link2" reason="Never" />
+  <disable_collisions link1="gripper_base" link2="link3" reason="Never" />
+  <disable_collisions link1="gripper_base" link2="link4" reason="Never" />
+  <disable_collisions link1="gripper_base" link2="link5" reason="Adjacent" />
+  <disable_collisions link1="gripper_fix" link2="gripper_movable" reason="Default" />
+  <disable_collisions link1="gripper_fix" link2="link1" reason="Never" />
+  <disable_collisions link1="gripper_fix" link2="link2" reason="Never" />
+  <disable_collisions link1="gripper_fix" link2="link3" reason="Never" />
+  <disable_collisions link1="gripper_fix" link2="link4" reason="Never" />
+  <disable_collisions link1="gripper_fix" link2="link5" reason="Default" />
+  <disable_collisions link1="gripper_movable" link2="link1" reason="Never" />
+  <disable_collisions link1="gripper_movable" link2="link2" reason="Never" />
+  <disable_collisions link1="gripper_movable" link2="link3" reason="Never" />
+  <disable_collisions link1="gripper_movable" link2="link4" reason="Never" />
+  <disable_collisions link1="gripper_movable" link2="link5" reason="Never" />
+  <disable_collisions link1="link1" link2="link2" reason="Adjacent" />
+  <disable_collisions link1="link1" link2="link3" reason="Never" />
+  <disable_collisions link1="link1" link2="link4" reason="Never" />
+  <disable_collisions link1="link1" link2="link5" reason="Never" />
+  <disable_collisions link1="link2" link2="link3" reason="Adjacent" />
+  <disable_collisions link1="link2" link2="link4" reason="Never" />
+  <disable_collisions link1="link2" link2="link5" reason="Never" />
+  <disable_collisions link1="link3" link2="link4" reason="Adjacent" />
+  <disable_collisions link1="link3" link2="link5" reason="Never" />
+  <disable_collisions link1="link4" link2="link5" reason="Adjacent" />
+  <group_state name="ready" group="braccio_arm">
+    <joint name="base" value="1.3" />
+    <joint name="shoulder" value="1.4" />
+    <joint name="elbow" value="1.65" />
+    <joint name="wrist_pitch" value="1.5" />
+    <joint name="wrist_roll" value="1.57" />
+  </group_state>
+  <group_state name="upright" group="braccio_arm">
+    <joint name="base" value="1.5708" />
+    <joint name="shoulder" value="1.5708" />
+    <joint name="elbow" value="1.5708" />
+    <joint name="wrist_pitch" value="1.5708" />
+    <joint name="wrist_roll" value="1.5708" />
+  </group_state>
+  <group_state name="gripper_test_a" group="braccio_gripper">
+    <joint name="gripper_movable_joint" value="0.5" />
+  </group_state>
+  <group_state name="gripper_test_b" group="braccio_gripper">
+    <joint name="gripper_movable_joint" value="0.65" />
+  </group_state>
+</robot>

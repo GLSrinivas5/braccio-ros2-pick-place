@@ -1,0 +1,10 @@
+digraph Demo {
+graph [bgcolor="#F1F6FA", pad=.35, nodesep=.4,ranksep=.46, splines=ortho,dpi=155]
+node [fontname="DejaVu Sans", fontsize=15, color="#14314C",style="rounded,filled",fillcolor="#14314C",fontcolor=white,shape=box,width=2.3,height=.85]
+edge [color="#377986",penwidth=2.2,arrowsize=.8]
+{rank=same; a[label="01   Park & open\nReset block at A"]; b[label="02   Approach A\nLower the hand"]; c[label="03   Close fingers\nAttach block",fillcolor="#096F70",color="#096F70"]}
+{rank=same; f[label="06   Retreat\nPark & update scene"]; e[label="05   Lower at B\nDetach & open",fillcolor="#096F70",color="#096F70"]; d[label="04   Lift & carry\nA to B",fillcolor="#096F70",color="#096F70"]}
+a->b->c->d
+f->e->d[dir=back]
+a->f[style=invis]; b->e[style=invis]
+}

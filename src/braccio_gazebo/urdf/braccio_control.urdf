@@ -1,0 +1,314 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="braccio_control">
+  <material name="gray">
+    <color rgba="0.3 0.3 0.3 1" />
+  </material>
+  <material name="orange">
+    <color rgba="0.8 0.084 0 1" />
+  </material>
+  <material name="white">
+    <color rgba="0.8 0.8 0.8 1" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.15 0.15 .05" />
+      </geometry>
+      <material name="gray" />
+      <origin rpy="0 0 0" xyz="0 0 -0.025" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.15 0.15 0.05" />
+      </geometry>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+    </collision>
+  </link>
+  <link name="link1">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/base.stl" />
+      </geometry>
+      <material name="orange" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link2">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/shoulder.stl" />
+      </geometry>
+      <material name="orange" />
+      <origin rpy="0 0 0" xyz="0 0 -0.0505" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link3">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/elbow.stl" />
+      </geometry>
+      <material name="orange" />
+      <origin rpy="0 0 0" xyz="0 0 -0.1705" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link4">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/wrist_pitch.stl" />
+      </geometry>
+      <material name="orange" />
+      <origin rpy="0 0 0" xyz="0 0 -0.2905" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link5">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/wrist_roll.stl" />
+      </geometry>
+      <material name="white" />
+      <origin rpy="0 0 0" xyz="0 0 -0.3505" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_base">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/gripper_base.stl" />
+      </geometry>
+      <material name="white" />
+      <origin rpy="0 0 0" xyz="0 0 -0.357" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_fix">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/gripper_fix.stl" />
+      </geometry>
+      <material name="white" />
+      <origin rpy="0 0 0" xyz="0 0 -0.36399" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_movable">
+    <visual>
+      <geometry>
+        <mesh filename="package://braccio_description/meshes/gripper_movable.stl" />
+      </geometry>
+      <material name="white" />
+      <origin rpy="0 0 0" xyz="-0.01559 0 -0.36399" />
+    </visual>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base" type="revolute">
+    <axis xyz="0 0 -1" />
+    <limit effort="1000.0" lower="0.0" upper="3.141592653589793" velocity="4.0" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="base_link" />
+    <child link="link1" />
+  </joint>
+  <joint name="shoulder" type="revolute">
+    <axis xyz="1 0 0" />
+    <limit effort="1000.0" lower="0.2617993877991494" upper="2.8797932657906435" velocity="4.0" />
+    <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0.0505" />
+    <parent link="link1" />
+    <child link="link2" />
+  </joint>
+  <joint name="elbow" type="revolute">
+    <axis xyz="1 0 0" />
+    <limit effort="1000.0" lower="0" upper="3.141592653589793" velocity="4.0" />
+    <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0.1205" />
+    <parent link="link2" />
+    <child link="link3" />
+  </joint>
+  <joint name="wrist_pitch" type="revolute">
+    <axis xyz="1 0 0" />
+    <limit effort="1000.0" lower="0" upper="3.141592653589793" velocity="4.0" />
+    <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0.1205" />
+    <parent link="link3" />
+    <child link="link4" />
+  </joint>
+  <joint name="wrist_roll" type="revolute">
+    <axis xyz="0 0 -1" />
+    <limit effort="1000.0" lower="0.0" upper="3.141592653589793" velocity="4.0" />
+    <origin rpy="0 0 0" xyz="0 0.0 0.06" />
+    <parent link="link4" />
+    <child link="link5" />
+  </joint>
+  <joint name="gripper_base_fixed_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0 0.0065" />
+    <parent link="link5" />
+    <child link="gripper_base" />
+  </joint>
+  <joint name="gripper_fix_fixed_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0 0.007" />
+    <parent link="gripper_base" />
+    <child link="gripper_fix" />
+  </joint>
+  <joint name="gripper_movable_joint" type="revolute">
+    <axis xyz="0 -1 0" />
+    <limit effort="1000.0" lower="0.17453292519943295" upper="1.2740903539558606" velocity="4.0" />
+    <origin rpy="0 0 0" xyz="0.01559 0 0.007" />
+    <parent link="gripper_base" />
+    <child link="gripper_movable" />
+  </joint>
+  <gazebo reference="base_link">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="link1">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="link2">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="link3">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="link4">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="link5">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="gripper_base">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="gripper_fix">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="gripper_movable">
+    <gravity>false</gravity>
+  </gazebo>
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="base">
+      <command_interface name="position" />
+      <state_interface name="position">
+        <param name="initial_value">1.5708</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shoulder">
+      <command_interface name="position" />
+      <state_interface name="position">
+        <param name="initial_value">1.5708</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="elbow">
+      <command_interface name="position" />
+      <state_interface name="position">
+        <param name="initial_value">1.5708</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wrist_pitch">
+      <command_interface name="position" />
+      <state_interface name="position">
+        <param name="initial_value">1.5708</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wrist_roll">
+      <command_interface name="position" />
+      <state_interface name="position">
+        <param name="initial_value">1.5708</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="gripper_movable_joint">
+      <command_interface name="position" />
+      <state_interface name="position">
+        <param name="initial_value">0.5</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find braccio_gazebo)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>

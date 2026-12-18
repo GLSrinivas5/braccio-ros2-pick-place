@@ -1,0 +1,505 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.11">
+  <model name="braccio_control">
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 -0.025000000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.14999999999999999 0.14999999999999999 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="base_link_visual">
+        <pose>0 0 -0.025000000000000001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.14999999999999999 0.14999999999999999 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>0.37500003 0.37500003 0.37500003 1</diffuse>
+          <ambient>0.37500003 0.37500003 0.37500003 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+    </link>
+    <joint name="base" type="revolute">
+      <pose relative_to="base_link">0 0 0 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>link1</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>3.1415926535897931</upper>
+          <effort>1000</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link1">
+      <pose relative_to="base">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name="link1_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="link1_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/base.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 0.104999997 0 1</diffuse>
+          <ambient>1 0.104999997 0 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+    </link>
+    <joint name="shoulder" type="revolute">
+      <pose relative_to="link1">0 0 0.050500000000000003 -1.5707963267948959 0 0</pose>
+      <parent>link1</parent>
+      <child>link2</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0.26179938779914941</lower>
+          <upper>2.879793265790644</upper>
+          <effort>1000</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link2">
+      <pose relative_to="shoulder">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name="link2_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="link2_visual">
+        <pose>0 0 -0.050500000000000003 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/shoulder.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 0.104999997 0 1</diffuse>
+          <ambient>1 0.104999997 0 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+    </link>
+    <joint name="elbow" type="revolute">
+      <pose relative_to="link2">0 0 0.1205 -1.5707963267948959 0 0</pose>
+      <parent>link2</parent>
+      <child>link3</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>3.1415926535897931</upper>
+          <effort>1000</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link3">
+      <pose relative_to="elbow">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name="link3_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="link3_visual">
+        <pose>0 0 -0.17050000000000001 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/elbow.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 0.104999997 0 1</diffuse>
+          <ambient>1 0.104999997 0 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+    </link>
+    <joint name="wrist_pitch" type="revolute">
+      <pose relative_to="link3">0 0 0.1205 -1.5707963267948959 0 0</pose>
+      <parent>link3</parent>
+      <child>link4</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>3.1415926535897931</upper>
+          <effort>1000</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link4">
+      <pose relative_to="wrist_pitch">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name="link4_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="link4_visual">
+        <pose>0 0 -0.29049999999999998 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/wrist_pitch.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 0.104999997 0 1</diffuse>
+          <ambient>1 0.104999997 0 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+    </link>
+    <joint name="wrist_roll" type="revolute">
+      <pose relative_to="link4">0 0 0.059999999999999998 0 0 0</pose>
+      <parent>link4</parent>
+      <child>link5</child>
+      <axis>
+        <xyz>0 0 -1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>3.1415926535897931</upper>
+          <effort>1000</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="link5">
+      <pose relative_to="wrist_roll">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.0066666666666666662 0 0 0</pose>
+        <mass>0.29999999999999999</mass>
+        <inertia>
+          <ixx>0.00030911666666666671</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00030911666666666671</iyy>
+          <iyz>0</iyz>
+          <izz>0.00029999999999999997</izz>
+        </inertia>
+      </inertial>
+      <collision name="link5_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="link5_fixed_joint_lump__gripper_base_collision_1">
+        <pose>0 0 0.0064999999999999997 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <collision name="link5_fixed_joint_lump__gripper_fix_collision_2">
+        <pose>0 0 0.0135 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="link5_visual">
+        <pose>0 0 -0.35049999999999998 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/wrist_roll.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+      <visual name="link5_fixed_joint_lump__gripper_base_visual_1">
+        <pose>0 0 -0.35049999999999998 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/gripper_base.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+      <visual name="link5_fixed_joint_lump__gripper_fix_visual_2">
+        <pose>0 0 -0.35049000000000002 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/gripper_fix.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+      <gravity>false</gravity>
+    </link>
+    <joint name="gripper_movable_joint" type="revolute">
+      <pose relative_to="link5">0.01559 0 0.0135 0 0 0</pose>
+      <parent>link5</parent>
+      <child>gripper_movable</child>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>0.17453292519943289</lower>
+          <upper>1.274090353955861</upper>
+          <effort>1000</effort>
+          <velocity>4</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="gripper_movable">
+      <pose relative_to="gripper_movable_joint">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.10000000000000001</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <collision name="gripper_movable_collision">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.01</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <friction>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <visual name="gripper_movable_visual">
+        <pose>-0.01559 0 -0.36398999999999998 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://braccio_description/meshes/gripper_movable.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>1 1 1 1</diffuse>
+          <ambient>1 1 1 1</ambient>
+        </material>
+      </visual>
+      <gravity>false</gravity>
+    </link>
+    <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control-system.so">
+      <parameters>@CONTROLLERS@</parameters>
+    </plugin>
+    <frame name="gripper_fix_fixed_joint" attached_to="gripper_base">
+      <pose>0 0 0.0070000000000000001 0 0 0</pose>
+    </frame>
+    <frame name="gripper_fix" attached_to="gripper_fix_fixed_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name="gripper_base_fixed_joint" attached_to="link5">
+      <pose>0 0 0.0064999999999999997 0 0 0</pose>
+    </frame>
+    <frame name="gripper_base" attached_to="gripper_base_fixed_joint">
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <joint name="world_anchor" type="fixed">
+      <parent>world</parent>
+      <child>base_link</child>
+    </joint>
+  </model>
+</sdf>

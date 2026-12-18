@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: braccio_gazebo
+    relative_path: urdf/braccio_control.urdf
+  srdf:
+    relative_path: config/braccio_control.srdf
+  package_settings:
+    author_name: srinivas
+    author_email: ""
+    generated_timestamp: 1795351435
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="braccio_control">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import braccio_control urdf file -->
+    <xacro:include filename="$(find braccio_gazebo)/urdf/braccio_control.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="braccio_control.ros2_control.xacro" />
+
+
+    <xacro:braccio_control_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>
